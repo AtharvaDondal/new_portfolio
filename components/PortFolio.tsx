@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useState } from "react";
 import {
   Mail,
@@ -10,14 +10,17 @@ import {
   Award,
   ChevronDown,
   ChevronUp,
+  Download,
+  ExternalLink,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
 const Portfolio = () => {
   const [expandedExperience, setExpandedExperience] = useState<number | null>(
-    0,
+    null,
   );
+  const [activeSection, setActiveSection] = useState("about");
 
   const experiences = [
     {
@@ -84,33 +87,62 @@ const Portfolio = () => {
     "Procurement",
     "Cost Management",
     "Vendor Management",
+    "Process Optimization",
   ];
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-      {/* Header/Hero Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
-        <div className="max-w-6xl mx-auto px-6 py-16">
-          <div className="flex flex-col md:flex-row items-center gap-8">
-            <div className="w-40 h-40 rounded-full bg-white/20 backdrop-blur-sm border-4 border-white/30 flex items-center justify-center text-6xl font-bold shadow-2xl">
-              <Image
-                src="/profile.jpeg"
-                alt="Profile Picture"
-                width={150}
-                height={150}
-                className="rounded-full"
-              />
-            </div>
+  const scrollToSection = (section: string) => {
+    setActiveSection(section);
+    document.getElementById(section)?.scrollIntoView({ behavior: "smooth" });
+  };
 
-            {/* Header Info */}
-            <div className="flex-1 text-center md:text-left">
-              <h1 className="text-4xl md:text-5xl font-bold mb-3">
-                Abdulrahman Alzahrani
-              </h1>
-              <p className="text-xl md:text-2xl text-blue-100 mb-4">
-                Industrial Engineer | Supply Chain Professional
-              </p>
-              <p className="text-blue-50 mb-6 max-w-3xl leading-relaxed">
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="text-xl font-bold text-gray-900">AA</div>
+            <div className="hidden md:flex items-center gap-8">
+              {["about", "experience", "education", "skills"].map((section) => (
+                <button
+                  key={section}
+                  onClick={() => scrollToSection(section)}
+                  className={`text-sm font-medium transition-colors capitalize ${
+                    activeSection === section
+                      ? "text-gray-900"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
+                >
+                  {section}
+                </button>
+              ))}
+              <button className="px-5 py-2 bg-gray-900 text-white text-sm font-medium rounded-full hover:bg-gray-800 transition-colors flex items-center gap-2">
+                <Download className="w-4 h-4" />
+                Resume
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="about" className="pt-32 pb-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Column - Text */}
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <p className="text-gray-600 text-sm font-medium tracking-wide uppercase">
+                  Industrial Engineer
+                </p>
+                <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
+                  Abdulrahman
+                  <br />
+                  Alzahrani
+                </h1>
+              </div>
+
+              <p className="text-lg text-gray-600 leading-relaxed max-w-xl">
                 Hard-working passionate Industrial Engineer dedicated towards
                 the vast world of Supply Chain and its applications in all
                 industry sectors. I thrive on fostering and improving these
@@ -118,49 +150,208 @@ const Portfolio = () => {
                 requirements at lowest possible total cost.
               </p>
 
-              {/* Contact Info */}
-              <div className="flex flex-wrap gap-4 justify-center md:justify-start text-sm">
+              <div className="flex items-center gap-4 pt-4">
                 <Link
                   href="tel:966570063550"
-                  className="flex items-center gap-2 hover:text-blue-200 transition"
+                  className="px-6 py-3 bg-gray-900 text-white font-medium rounded-full hover:bg-gray-800 transition-all hover:shadow-lg"
                 >
-                  <Phone className="w-4 h-4" />
-                  <span>+966 570 063 550</span>
+                  Get In Touch
                 </Link>
                 <Link
                   href="https://www.linkedin.com/in/abdulrahmanalzahrani-746b8815a"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-blue-200 transition"
+                  className="px-6 py-3 border-2 border-gray-900 text-gray-900 font-medium rounded-full hover:bg-gray-900 hover:text-white transition-all"
                 >
-                  <Linkedin className="w-4 h-4" />
-                  <span>LinkedIn Profile</span>
+                  View LinkedIn
                 </Link>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4" />
-                  <span>Dammam, Saudi Arabia</span>
+              </div>
+
+              <div className="flex flex-col gap-3 pt-6 border-t border-gray-200">
+                <div className="flex items-center gap-3 text-gray-600">
+                  <Phone className="w-4 h-4" />
+                  <span className="text-sm">+966 570 063 550</span>
                 </div>
+                <div className="flex items-center gap-3 text-gray-600">
+                  <MapPin className="w-4 h-4" />
+                  <span className="text-sm">An Nur, Dammam, Saudi Arabia</span>
+                </div>
+                <div className="flex items-center gap-3 text-gray-600">
+                  <Linkedin className="w-4 h-4" />
+                  <span className="text-sm">
+                    linkedin.com/in/abdulrahmanalzahrani
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column - Image */}
+            <div className="flex justify-center md:justify-end">
+              <div className="relative">
+                <div className="w-72 h-72 md:w-96 md:h-96 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center shadow-2xl">
+                  <Image
+                    src="/profile.jpeg"
+                    alt="Profile Picture"
+                    width={300}
+                    height={300}
+                    className="rounded-2xl object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gray-900 rounded-2xl -z-10"></div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Sidebar */}
-          <div className="md:col-span-1 space-y-6">
-            {/* Skills Card */}
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <Award className="w-5 h-5 text-blue-600" />
-                <h2 className="text-xl font-bold text-gray-800">Top Skills</h2>
+      {/* Experience Section */}
+      <section id="experience" className="py-20 px-6 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-12">
+            <p className="text-sm font-medium text-gray-600 uppercase tracking-wide mb-2">
+              Career Path
+            </p>
+            <h2 className="text-4xl font-bold text-gray-900">
+              Professional Experience
+            </h2>
+          </div>
+
+          <div className="space-y-8">
+            {experiences.map((exp, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-all"
+              >
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                      {exp.role}
+                    </h3>
+                    <p className="text-lg text-gray-700 font-medium mb-2">
+                      {exp.company}
+                    </p>
+                    <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                      <span className="flex items-center gap-1">
+                        <MapPin className="w-4 h-4" />
+                        {exp.location}
+                      </span>
+                      <span>|</span>
+                      <span>{exp.period}</span>
+                      <span>|</span>
+                      <span className="font-medium">{exp.duration}</span>
+                    </div>
+                  </div>
+
+                  {exp.responsibilities.length > 0 && (
+                    <button
+                      onClick={() =>
+                        setExpandedExperience(
+                          expandedExperience === index ? null : index,
+                        )
+                      }
+                      className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium"
+                    >
+                      {expandedExperience === index ? (
+                        <>
+                          <span>Hide Details</span>
+                          <ChevronUp className="w-5 h-5" />
+                        </>
+                      ) : (
+                        <>
+                          <span>View Details</span>
+                          <ChevronDown className="w-5 h-5" />
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+
+                {exp.responsibilities.length > 0 &&
+                  expandedExperience === index && (
+                    <div className="mt-6 pt-6 border-t border-gray-200">
+                      <h4 className="font-semibold text-gray-900 mb-4">
+                        Key Responsibilities:
+                      </h4>
+                      <ul className="grid md:grid-cols-2 gap-3">
+                        {exp.responsibilities.map((resp, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2 text-gray-700"
+                          >
+                            <span className="w-1.5 h-1.5 bg-gray-900 rounded-full mt-2 flex-shrink-0"></span>
+                            <span className="text-sm">{resp}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
               </div>
-              <div className="flex flex-wrap gap-2">
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Education Section */}
+      <section id="education" className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-12">
+            <p className="text-sm font-medium text-gray-600 uppercase tracking-wide mb-2">
+              Academic Background
+            </p>
+            <h2 className="text-4xl font-bold text-gray-900">Education</h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-gradient-to-br from-gray-50 to-white rounded-xl p-8 border border-gray-200 hover:shadow-lg transition-all">
+              <div className="w-12 h-12 bg-gray-900 rounded-lg flex items-center justify-center mb-6">
+                <GraduationCap className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">
+                MicroMasters Program
+              </h3>
+              <p className="text-gray-700 font-medium mb-4">
+                Logistics, Materials, and Supply Chain Management
+              </p>
+              <p className="text-sm text-gray-600 mb-2">MITx on edX</p>
+              <p className="text-sm text-gray-500">July 2019 - November 2020</p>
+            </div>
+
+            <div className="bg-gradient-to-br from-gray-50 to-white rounded-xl p-8 border border-gray-200 hover:shadow-lg transition-all">
+              <div className="w-12 h-12 bg-gray-900 rounded-lg flex items-center justify-center mb-6">
+                <GraduationCap className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">
+                Bachelor&lsquo;s Degree
+              </h3>
+              <p className="text-gray-700 font-medium mb-4">
+                Industrial Engineering
+              </p>
+              <p className="text-sm text-gray-600 mb-2">
+                King Fahd University of Petroleum & Minerals (KFUPM)
+              </p>
+              <p className="text-sm text-gray-500">2013 - 2019</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills & Certifications Section */}
+      <section id="skills" className="py-20 px-6 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12">
+            {/* Skills */}
+            <div>
+              <div className="mb-8">
+                <p className="text-sm font-medium text-gray-600 uppercase tracking-wide mb-2">
+                  Expertise
+                </p>
+                <h2 className="text-3xl font-bold text-gray-900">Skills</h2>
+              </div>
+              <div className="flex flex-wrap gap-3">
                 {skills.map((skill, index) => (
                   <span
                     key={index}
-                    className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium"
+                    className="px-5 py-2.5 bg-white text-gray-900 rounded-full text-sm font-medium border border-gray-200 hover:border-gray-900 transition-all"
                   >
                     {skill}
                   </span>
@@ -168,153 +359,72 @@ const Portfolio = () => {
               </div>
             </div>
 
-            {/* Certifications Card */}
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <Award className="w-5 h-5 text-green-600" />
-                <h2 className="text-xl font-bold text-gray-800">
+            {/* Certifications */}
+            <div>
+              <div className="mb-8">
+                <p className="text-sm font-medium text-gray-600 uppercase tracking-wide mb-2">
+                  Credentials
+                </p>
+                <h2 className="text-3xl font-bold text-gray-900">
                   Certifications
                 </h2>
               </div>
-              <ul className="space-y-3">
+              <div className="space-y-4">
                 {certifications.map((cert, index) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
-                    <span className="text-gray-700 text-sm">{cert}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <GraduationCap className="w-5 h-5 text-purple-600" />
-                <h2 className="text-xl font-bold text-gray-800">Education</h2>
-              </div>
-              <div className="space-y-4">
-                <div className="border-l-2 border-purple-200 pl-4">
-                  <h3 className="font-semibold text-gray-800">MicroMasters</h3>
-                  <p className="text-sm text-gray-600">
-                    Logistics, Materials, and Supply Chain Management
-                  </p>
-                  <p className="text-xs text-gray-500 mt-1">MITx on edX</p>
-                  <p className="text-xs text-gray-400">
-                    July 2019 - November 2020
-                  </p>
-                </div>
-                <div className="border-l-2 border-purple-200 pl-4">
-                  <h3 className="font-semibold text-gray-800">
-                    Bachelor&apos;s Degree
-                  </h3>
-                  <p className="text-sm text-gray-600">
-                    Industrial Engineering
-                  </p>
-                  <p className="text-xs text-gray-500 mt-1">
-                    King Fahd University of Petroleum & Minerals
-                  </p>
-                  <p className="text-xs text-gray-400">2013 - 2019</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Main Content - Experience */}
-          <div className="md:col-span-2">
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex items-center gap-2 mb-6">
-                <Briefcase className="w-5 h-5 text-blue-600" />
-                <h2 className="text-2xl font-bold text-gray-800">
-                  Professional Experience
-                </h2>
-              </div>
-
-              <div className="space-y-4">
-                {experiences.map((exp, index) => (
                   <div
                     key={index}
-                    className="border-l-4 border-blue-500 pl-6 pb-6 relative"
+                    className="flex items-start gap-3 bg-white rounded-lg p-4 border border-gray-200"
                   >
-                    {/* Timeline dot */}
-                    <div className="absolute -left-2 top-0 w-4 h-4 bg-blue-500 rounded-full border-4 border-white"></div>
-
-                    <div className="bg-gray-50 rounded-lg p-5 hover:shadow-md transition">
-                      <div className="flex justify-between items-start mb-2">
-                        <div className="flex-1">
-                          <h3 className="text-lg font-bold text-gray-800">
-                            {exp.role}
-                          </h3>
-                          <p className="text-blue-600 font-medium">
-                            {exp.company}
-                          </p>
-                        </div>
-                        {exp.responsibilities.length > 0 && (
-                          <button
-                            onClick={() =>
-                              setExpandedExperience(
-                                expandedExperience === index ? null : index,
-                              )
-                            }
-                            className="text-blue-600 hover:text-blue-800 transition p-2"
-                          >
-                            {expandedExperience === index ? (
-                              <ChevronUp className="w-5 h-5" />
-                            ) : (
-                              <ChevronDown className="w-5 h-5" />
-                            )}
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="flex flex-wrap gap-3 text-sm text-gray-600 mb-3">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="w-4 h-4" />
-                          {exp.location}
-                        </span>
-                        <span>•</span>
-                        <span>{exp.period}</span>
-                        <span>•</span>
-                        <span className="text-gray-500">{exp.duration}</span>
-                      </div>
-
-                      {exp.responsibilities.length > 0 &&
-                        expandedExperience === index && (
-                          <div className="mt-4 pt-4 border-t border-gray-200">
-                            <h4 className="font-semibold text-gray-700 mb-3">
-                              Key Responsibilities:
-                            </h4>
-                            <ul className="space-y-2">
-                              {exp.responsibilities.map((resp, idx) => (
-                                <li
-                                  key={idx}
-                                  className="flex items-start gap-2 text-sm text-gray-700"
-                                >
-                                  <span className="text-blue-500 mt-1">▸</span>
-                                  <span>{resp}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                    </div>
+                    <Award className="w-5 h-5 text-gray-900 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-900 font-medium">{cert}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Footer */}
-      <div className="bg-gray-800 text-white py-8 mt-12">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <p className="text-gray-300">
+      <footer className="py-12 px-6 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="text-center md:text-left">
+              <p className="text-gray-900 font-bold text-lg mb-1">
+                Abdulrahman Alzahrani
+              </p>
+              <p className="text-gray-600 text-sm">
+                Industrial Engineer | Supply Chain Professional
+              </p>
+            </div>
+            <div className="flex items-center gap-6">
+              <Link
+                href="tel:966570063550"
+                className="text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                <Phone className="w-5 h-5" />
+              </Link>
+              <Link
+                href="mailto:contact@example.com"
+                className="text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                <Mail className="w-5 h-5" />
+              </Link>
+              <Link
+                href="https://www.linkedin.com/in/abdulrahmanalzahrani-746b8815a"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                <Linkedin className="w-5 h-5" />
+              </Link>
+            </div>
+          </div>
+          <div className="mt-8 text-center text-sm text-gray-500">
             © 2026 Abdulrahman Alzahrani. All rights reserved.
-          </p>
-          <p className="text-gray-400 text-sm mt-2">
-            Industrial Engineer | Supply Chain Professional
-          </p>
+          </div>
         </div>
-      </div>
+      </footer>
     </div>
   );
 };
