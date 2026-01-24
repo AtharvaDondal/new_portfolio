@@ -101,7 +101,15 @@ const Portfolio = () => {
       <nav className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-sm z-50">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="text-xl font-bold text-gray-900">AA</div>
+            <div className="text-xl font-bold text-gray-900">
+              <Image
+                src="/profile.jpeg"
+                alt="Profile"
+                className="w-10 h-10 rounded-full"
+                width={40}
+                height={40}
+              />
+            </div>
             <div className="hidden md:flex items-center gap-8">
               {["about", "experience", "education", "skills"].map((section) => (
                 <button
